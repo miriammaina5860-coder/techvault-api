@@ -25,19 +25,5 @@ __pycache__/
 *.sqlite3
 
 # Environment variables
-.env
+.env# TechVault API
 
-# IDE files
-.vscode/
-.idea/
-
-# Logs
-*.log
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# uv files
-uv.lock
-pyproject.toml

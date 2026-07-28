@@ -1,0 +1,105 @@
+LAB 6: PRODUCT API WITH VALIDATION AND ERROR HANDLING
+
+NAME: Miriam Maina
+Reg No:C027-01-2633/2024
+
+
+EXERCISE 2: SUPPLIER MODEL QUESTIONS
+
+Q1: Why is it important to validate email format on the backend?
+
+Answer:
+- Data integrity: Prevents invalid emails from being stored
+- Security: Helps prevent injection attacks
+- Reliability: Client-side validation can be bypassed
+- Communication: Ensures emails can be delivered for notifications
+
+Q2: What would happen if a product is created with a supplier_id that doesn't exist?
+
+Answer:
+- The database would throw a foreign key constraint violation
+- The IntegrityError handler would catch it
+- Returns a 409 Conflict response with an error message
+
+
+EXERCISE 3: BULK UPDATE ENDPOINT QUESTION
+
+Q1: How would you handle a scenario where some products in the category would fall below the minimum price?
+
+Answer:
+- Skip those products and keep their original price
+- Return a summary showing which products were skipped
+- Include the reason for skipping (would fall below 100 KSh)
+- Log the skipped products for audit purposes
+
+Q2: Should this endpoint be available to all users or only administrators?
+
+Answer:
+- Only administrators should have access because:
+- It affects pricing across multiple products
+- Bulk discounts can significantly impact revenue
+- It's a business-critical operation
+- Could be misused if accessible to regular users
+
+EXERCISE 4: STOCK ADJUSTMENT ENDPOINT QUESTIONS
+
+Q1: Why would it be problematic to allow negative stock adjustments without validation?
+
+Answer:
+- Could allow stock to go negative (impossible in reality)
+- Causes inventory tracking errors
+- Leads to overselling products
+- Creates inaccurate financial reporting
+- Allows staff errors that are hard to recover from
+
+Q2: How would you handle concurrent stock adjustments?
+
+Answer:
+- Use database-level locking (SELECT FOR UPDATE)
+- Implement optimistic locking with a version field
+- Use database transactions with proper isolation levels
+- Implement a queue system for processing adjustments
+- Use row-level locks to prevent conflicting updates
+
+EXERCISE 5: ERROR RESPONSE FORMAT QUESTION
+
+Q: Why is it important to have a consistent error response format?
+
+Answer:
+- Predictability: Clients know what to expect
+- Better UX: Frontend can display errors consistently
+- Easier debugging: Developers can quickly identify issues
+- API maturity: Shows good API design
+- Easier documentation: Consistent format is easier to document
+- Better logging: Consistent structure makes log analysis easier
+- Client libraries: Easier to create SDKs and client libraries
+
+VALIDATION RULES IMPLEMENTED
+
+
+1. Name Validation:
+   - Must start with a capital letter
+   - Cannot contain special characters (except spaces and hyphens)
+   - Must contain at least one alphabetic character
+
+2. Brand Validation:
+   - Must be from allowed list: HP, Dell, Lenovo, Apple, Samsung, Intel, AMD, Corsair, Logitech, Other
+   - Case-insensitive matching
+
+3. Category Validation:
+   - Must be from allowed list: Laptops, Monitors, Storage, Processors, Memory, Keyboards, Mice, Accessories
+   - Case-insensitive matching
+
+4. Price Validation:
+   - Must have at most 2 decimal places
+   - Minimum 100 KSh
+   - Maximum 500,000 KSh
+   - Rounded to 2 decimal places
+
+5. SKU Validation:
+   - Format: CAT-BRAND-XXXX (e.g., LAP-HP-0001)
+   - Category part must be valid abbreviation
+
+6. Warranty Validation:
+   - Between 0 and 36 months
+   - If price > 50,000 KSh, warranty must be at least 12 months
